@@ -85,9 +85,20 @@ const useFoodStorage = () => {
     }
   };
 
-  const handleRemoveTodayFood = async () => {
+  const handleRemoveTodayFood = async (index: number) => {
     try {
-    } catch (error) {}
+      const todayFoods = await handleGetTodayFood();
+      const filteredItems = todayFoods?.filter((item: Meal, itemIndex) => {
+        return itemIndex !== index;
+      });
+      await AsyncStorage.setItem(
+        MY_TODAY_FOOD_KEY,
+        JSON.stringify(filteredItems),
+      );
+      return Promise.resolve();
+    } catch (error) {
+      return Promise.reject(error);
+    }
   };
 
   return {
@@ -95,6 +106,7 @@ const useFoodStorage = () => {
     onGetFoods: handleGetFoods,
     onSaveTodayFood: handleSaveTodayFood,
     onGetTodayFoods: handleGetTodayFood,
+    onDeleteTodayFood: handleRemoveTodayFood,
   };
 };
 

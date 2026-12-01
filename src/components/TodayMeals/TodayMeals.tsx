@@ -5,16 +5,22 @@ import { Meal } from "../../types";
 
 type TodayMealsProps = {
   foods: Meal[];
+  onCompleteAddRemove?: () => void;
 };
 
-const TodayMeals: FC<TodayMealsProps> = ({ foods }) => {
+const TodayMeals: FC<TodayMealsProps> = ({ foods, onCompleteAddRemove }) => {
   console.log("🚀 ~ TodayMeals ~ foods:", foods);
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Comidas</Text>
       <ScrollView style={styles.content}></ScrollView>
       {foods?.map((meal: Meal, index: number) => (
-        <MealItem key={`today-meal-item${meal.name}-${index}`} {...meal} />
+        <MealItem
+          key={`today-meal-item${meal.name}-${index}`}
+          {...meal}
+          onCompleteAddRemove={onCompleteAddRemove}
+          itemPosition={index}
+        />
       ))}
     </View>
   );

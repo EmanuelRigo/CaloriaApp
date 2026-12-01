@@ -7,6 +7,8 @@ import useFoodStorage from "../../hooks/useFoodStorage";
 
 type MealItemProps = Meal & {
   isAbleToAdd?: boolean;
+  onCompleteAddRemove?: () => void;
+  itemPosition?: number;
 };
 
 const MealItem: FC<MealItemProps> = ({
@@ -14,8 +16,10 @@ const MealItem: FC<MealItemProps> = ({
   name,
   portion,
   isAbleToAdd,
+  itemPosition,
+  onCompleteAddRemove,
 }) => {
-  const { onSaveTodayFood } = useFoodStorage();
+  const { onSaveTodayFood, onDeleteTodayFood } = useFoodStorage();
 
   const handleIconPress = async () => {
     try {
@@ -23,7 +27,10 @@ const MealItem: FC<MealItemProps> = ({
         await onSaveTodayFood({ calories, name, portion });
         Alert.alert("Comida agregada a la lista de hoy");
       } else {
+        await onDeleteTodayFood(itemPosition ?? -1);
+        Alert.alert("Comida eliminada de la lista de hoy");
       }
+      onCompleteAddRemove?.();
     } catch (error) {
       console.error("Error al agregar la comida:", error);
       Alert.alert("Error al agregar la comida");

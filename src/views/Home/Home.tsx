@@ -98,7 +98,10 @@ const Home = () => {
       </View>
       <View>
         <TodayCalories {...todayStadistics} />
-        <TodayMeals foods={todayFoods} />
+        <TodayMeals
+          foods={todayFoods}
+          onCompleteAddRemove={() => loadTodayFoods()}
+        />
       </View>
     </View>
   );
