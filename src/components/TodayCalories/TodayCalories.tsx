@@ -17,7 +17,8 @@ const TodayCalories: FC<TodayCaloriesProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.leftContainer}>
-        <Text>{total}</Text>
+        <Text>{`Percentage: ${percentage.toFixed(2)}%`}</Text>
+        <Text>{`Total: ${total} cal`}</Text>
       </View>
       <View style={styles.rightContainer}>
         <Text style={styles.today}>Today</Text>
@@ -28,7 +29,7 @@ const TodayCalories: FC<TodayCaloriesProps> = ({
         <View style={styles.rightItem}>
           <Text style={styles.rightItemLegend}>Consumed</Text>
           <Text style={styles.rightItemValue}>{consumed}</Text>
-        </View>{" "}
+        </View>
         <View style={styles.rightItem}>
           <Text style={styles.rightItemLegend}>Remaining</Text>
           <Text style={styles.rightItemValue}>{remaining}</Text>

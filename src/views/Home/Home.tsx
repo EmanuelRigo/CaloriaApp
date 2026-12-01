@@ -8,17 +8,22 @@ import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { Meal, RootStackParamList } from "../../types";
 import useFoodStorage from "../../hooks/useFoodStorage";
-import TodayCalories from "../../components/TodayCalories";
-import { TodayCaloriesProps } from "../../components/TodayCalories/TodayCalories";
+import TodayCalories, {
+  TodayCaloriesProps,
+} from "../../components/TodayCalories";
+
 import TodayMeals from "../../components/TodayMeals";
 
 const totalCaloriesPerDay = 2000;
 
 const Home = () => {
   const [todayFoods, setTodayFoods] = useState<Meal[]>([]);
-  const [todayStadistics, setTodayStatistics] = useState<TodayCaloriesProps>(
-    {},
-  );
+  const [todayStadistics, setTodayStatistics] = useState<TodayCaloriesProps>({
+    consumed: 0,
+    remaining: 0,
+    total: totalCaloriesPerDay,
+    percentage: 0,
+  });
 
   const { onGetTodayFoods } = useFoodStorage();
 

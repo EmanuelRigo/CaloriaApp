@@ -5,12 +5,25 @@ import { Meal } from "../../types";
 import { MaterialIcons } from "@expo/vector-icons";
 import useFoodStorage from "../../hooks/useFoodStorage";
 
-const MealItem: FC<Meal> = ({ calories, name, portion }) => {
+type MealItemProps = Meal & {
+  isAbleToAdd?: boolean;
+};
+
+const MealItem: FC<MealItemProps> = ({
+  calories,
+  name,
+  portion,
+  isAbleToAdd,
+}) => {
   const { onSaveTodayFood } = useFoodStorage();
-  const handleAddItemPress = async () => {
+
+  const handleIconPress = async () => {
     try {
-      await onSaveTodayFood({ calories, name, portion });
-      Alert.alert("Comida agregada a la lista de hoy");
+      if (isAbleToAdd) {
+        await onSaveTodayFood({ calories, name, portion });
+        Alert.alert("Comida agregada a la lista de hoy");
+      } else {
+      }
     } catch (error) {
       console.error("Error al agregar la comida:", error);
       Alert.alert("Error al agregar la comida");
@@ -23,10 +36,10 @@ const MealItem: FC<Meal> = ({ calories, name, portion }) => {
         <Text style={styles.portion}>{portion}</Text>
       </View>
       <View style={styles.rightContainer}>
-        <Pressable style={styles.button} onPress={handleAddItemPress}>
+        <Pressable style={styles.button} onPress={handleIconPress}>
           <MaterialIcons
             style={styles.buttonText}
-            name="add-circle-outline"
+            name={isAbleToAdd ? "add-circle-outline" : "close"}
             size={24}
             color="black"
           />

@@ -85,6 +85,11 @@ const useFoodStorage = () => {
     }
   };
 
+  const handleRemoveTodayFood = async () => {
+    try {
+    } catch (error) {}
+  };
+
   return {
     onSaveFood: handleSaveFood,
     onGetFoods: handleGetFoods,

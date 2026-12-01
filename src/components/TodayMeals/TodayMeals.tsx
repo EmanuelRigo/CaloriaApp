@@ -8,6 +8,7 @@ type TodayMealsProps = {
 };
 
 const TodayMeals: FC<TodayMealsProps> = ({ foods }) => {
+  console.log("🚀 ~ TodayMeals ~ foods:", foods);
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Comidas</Text>

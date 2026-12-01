@@ -121,7 +121,11 @@ const AddFood = () => {
       </View>
       <ScrollView style={styles.content}>
         {foods?.map((meal: Meal) => (
-          <MealItem key={`my-meal-item-${meal.name}`} {...meal} />
+          <MealItem
+            key={`my-meal-item-${meal.name}`}
+            {...meal}
+            isAbleToAdd={true}
+          />
         ))}
       </ScrollView>
       <AddFoodModal visible={visible} onClose={handleModalClose} />
